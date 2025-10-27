@@ -1,0 +1,47 @@
+@use "../abstracts/variables" as variable;
+
+footer {
+    background-color: variable.$footer-clr;
+    color: variable.$white;
+    height: 15vh;
+    display: flex;
+    align-items: center;
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .footer__img {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            img {
+                max-width: 50%;
+            }
+
+            p {
+                margin: 0;
+            }
+        }
+
+        nav {
+            ul {
+                display: flex;
+                align-items: center;
+                list-style-type: none;
+                padding: 0;
+                gap: 1rem;
+
+                a {
+                    text-decoration: none;
+                    color: variable.$white;
+                }
+            }
+        }
+
+        .footer__copyright {
+            opacity: 70%;
+        }
+    }
+}

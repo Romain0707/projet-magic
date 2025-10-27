@@ -1,0 +1,100 @@
+@use "../abstracts/variables" as variable;
+@use "../abstracts/mixins" as mixin;
+
+body {
+    font-family: variable.$ff-roboto-regular;
+    main {
+        background-color: variable.$background-color;
+        color: variable.$white;
+
+        #promo {
+            background-color: variable.$primary-clr;
+            padding-block: 0.3rem;
+            .container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                .event-meta {
+                    background-color: #C8553D;
+                    padding: 6px;
+                    border-radius: 6px;
+                }
+
+                .btn {
+                    @include mixin.button;
+                    text-decoration: none;
+                    background-color: variable.$white;
+                    color: variable.$black;
+                }
+            }
+        }
+
+        #hero {
+            background: center/cover no-repeat url(../img/banner.webp);
+            height: 60vh;
+            
+            .container {
+                height: 100%;
+                position: relative;
+                
+                .hero__container {
+                    position: absolute;
+                    bottom: 5rem;
+                    background-color: rgba(255, 255, 255, 0.4);
+                    border-radius: 12px;
+                    backdrop-filter: blur(4px);
+                    padding: 3rem;
+                    max-width: 700px;
+                    margin-right: 20px;
+
+                    .hero__content {
+                        h1 {
+                            font-size: 1rem;
+                            font-weight: 400;
+                            margin: 0;
+                            color: variable.$black;
+                        }
+                        h2 {
+                            font-size: 2.5rem;
+                            text-transform: uppercase;
+                            margin: 0;
+                            color: variable.$primary-clr;
+                        }
+                        p {
+                            color: variable.$black;
+                        }
+                        .btn-container {
+                            a {
+                                @include mixin.button;
+                                text-decoration: none;
+                                color: variable.$white;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        #news {
+            margin-top: 5rem;
+            .container {
+                h3 {
+                    font-size: variable.$fs-h3;
+                    color: variable.$primary-clr;
+                    text-align: center;
+                    margin-bottom: 0;
+                }
+                p {
+                    text-align: center;
+                }
+
+                .card-container {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr 1fr;
+                    gap: 1rem;
+                    
+                }
+            }
+        }
+    }
+}

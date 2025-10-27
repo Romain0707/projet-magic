@@ -1,0 +1,42 @@
+@use "../abstracts/variables" as variable;
+@use "../abstracts/mixins" as mixin;
+
+
+header {
+    background-color: variable.$header-clr;
+    padding-block: 20px;
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .header__img {
+            max-width: 100%;
+
+            img {
+                width: 100%;
+            }
+        }
+        nav {
+            ul {
+                padding: 0;
+                list-style-type: none;
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+
+                li {
+                    a {
+                        text-decoration: none;
+                        color: variable.$white;
+                    }
+
+                    .btn__header {
+                        @include mixin.button;
+                        background-color: variable.$primary-clr;
+                    }
+                }
+            }
+        }
+    }
+}
